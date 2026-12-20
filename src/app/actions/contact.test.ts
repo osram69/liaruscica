@@ -1,0 +1,44 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+
+vi.mock("@/lib/supabase", () => ({ getServiceClient: vi.fn() }));
+import { getServiceClient } from "@/lib/supabase";
+import { sendContact } from "./contact";
+
+const form = (o: Record<string, string>) => {
+  const f = new FormData();
+  Object.entries(o).forEach(([k, v]) => f.set(k, v));
+  return f;
+};
+const valid = { name: "Maria Rossi", email: "maria@example.com", message: "Vorrei invitarla a uno stage." };
+
+afterEach(() => vi.mocked(getServiceClient).mockReset());
+
+describe("sendContact", () => {
+  it("fakes success and saves nothing when the honeypot is filled", async () => {
+    const r = await sendContact({ status: "idle" }, form({ ...valid, website: "http://spam" }));
+    expect(r.status).toBe("ok");
+    expect(getServiceClient).not.toHaveBeenCalled();
+  });
+
+  it("returns field errors for invalid input without touching the database", async () => {
+    const r = await sendContact({ status: "idle" }, form({ name: "", email: "x", message: "" }));
+    expect(r.status).toBe("error");
+    expect(r.errors?.email).toBeTruthy();
+    expect(getServiceClient).not.toHaveBeenCalled();
+  });
+
+  it("inserts a valid message and reports ok", async () => {
+    const insert = vi.fn().mockResolvedValue({ error: null });
+    vi.mocked(getServiceClient).mockReturnValue({ from: () => ({ insert }) } as never);
+    const r = await sendContact({ status: "idle" }, form(valid));
+    expect(r.status).toBe("ok");
+    expect(insert).toHaveBeenCalledWith(valid);
+  });
+
+  it("reports a generic error when the service client is missing", async () => {
+    vi.mocked(getServiceClient).mockReturnValue(null);
+    const r = await sendContact({ status: "idle" }, form(valid));
+    expect(r.status).toBe("error");
+    expect(r.errors?.form).toBeTruthy();
+  });
+});
