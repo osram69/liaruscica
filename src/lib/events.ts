@@ -33,7 +33,7 @@ export async function getEvents(now: Date = new Date()): Promise<SplitEvents> {
   try {
     const client = getPublicClient();
     if (!client) return empty;
-    const { data, error } = await client.from("events").select("*").eq("published", true);
+    const { data, error } = await client.from("lia_events").select("*").eq("published", true);
     if (error || !data) return empty;
     const items = (data as EventRow[]).map((r) => ({
       id: r.id,

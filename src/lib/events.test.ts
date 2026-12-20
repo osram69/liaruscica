@@ -51,18 +51,18 @@ describe("getEvents", () => {
     expect(await getEvents(now)).toEqual({ upcoming: [], past: [] });
   });
 
-  it("maps rows and splits them", async () => {
-    vi.mocked(getPublicClient).mockReturnValue({
-      from: () => ({
-        select: () => ({
-          eq: async () => ({
-            data: [{ id: "a", title: "Stage", venue: "Teatro", city: "Torino", starts_at: "2027-01-10T18:00:00Z", url: null }],
-            error: null,
-          }),
+  it("maps rows and splits them, reading from the lia_events table", async () => {
+    const from = vi.fn(() => ({
+      select: () => ({
+        eq: async () => ({
+          data: [{ id: "a", title: "Stage", venue: "Teatro", city: "Torino", starts_at: "2027-01-10T18:00:00Z", url: null }],
+          error: null,
         }),
       }),
-    } as never);
+    }));
+    vi.mocked(getPublicClient).mockReturnValue({ from } as never);
     const { upcoming } = await getEvents(now);
+    expect(from).toHaveBeenCalledWith("lia_events");
     expect(upcoming).toEqual([
       { id: "a", title: "Stage", venue: "Teatro", city: "Torino", startsAt: "2027-01-10T18:00:00Z", url: null },
     ]);

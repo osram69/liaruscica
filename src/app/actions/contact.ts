@@ -29,7 +29,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   try {
     const client = getServiceClient();
     if (!client) return { status: "error", errors: { form: "Servizio momentaneamente non disponibile. Scrivi a info@liaruscica.it." } };
-    const { error } = await client.from("contact_messages").insert(result.data);
+    const { error } = await client.from("lia_contact_messages").insert(result.data);
     if (error) throw error;
     return { status: "ok" };
   } catch {

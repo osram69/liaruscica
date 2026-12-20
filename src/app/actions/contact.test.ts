@@ -27,10 +27,12 @@ describe("sendContact", () => {
     expect(getServiceClient).not.toHaveBeenCalled();
   });
 
-  it("inserts a valid message and reports ok", async () => {
+  it("inserts a valid message into lia_contact_messages and reports ok", async () => {
     const insert = vi.fn().mockResolvedValue({ error: null });
-    vi.mocked(getServiceClient).mockReturnValue({ from: () => ({ insert }) } as never);
+    const from = vi.fn(() => ({ insert }));
+    vi.mocked(getServiceClient).mockReturnValue({ from } as never);
     const r = await sendContact({ status: "idle" }, form(valid));
+    expect(from).toHaveBeenCalledWith("lia_contact_messages");
     expect(r.status).toBe("ok");
     expect(insert).toHaveBeenCalledWith(valid);
   });
