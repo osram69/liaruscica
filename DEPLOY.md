@@ -48,8 +48,8 @@ Fallo solo a lavoro finito, con foto e showreel veri. Il vecchio sito WordPress 
 Dopo aver cambiato i testi o le foto: `npm run build`, poi `npm run pdf` (serve Microsoft Edge). Il file viene salvato in `public/press-kit/` e il pulsante "Scarica il PDF" lo usa.
 
 ## Foto
-Le foto candidate sono in `public/photos-proposte/`. Per usarle, vanno indicate in `src/content/photos.ts`, dopo aver confermato i diritti del fotografo e le liberatorie delle persone riprese.
-
+Le foto del sito sono in `public/photos/` (ridimensionate; gli originali restano in `Materiale Lia\Foto\foto scelte`) e sono elencate in `src/content/photos.ts`. Prima di pubblicare, conferma i diritti del fotografo e le liberatorie delle persone riprese.
 
 ## Convenzione dei nomi su Supabase
 Tutto ciò che riguarda il sito di Lia ha il prefisso `lia_` (tabelle, e in futuro eventuali bucket o cartelle di Storage). Postgres salva i nomi in minuscolo.
+

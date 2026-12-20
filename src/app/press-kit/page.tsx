@@ -33,9 +33,9 @@ export default function PressKit() {
         </a>
 
         {photos.gallery.length > 0 && (
-          <div className="mt-10 grid grid-cols-3 gap-3 print:mt-6">
+          <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 print:mt-6 print:grid-cols-5 print:gap-2">
             {photos.gallery.map((p) => (
-              <Image key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} className="h-full w-full object-cover" />
+              <Image key={p.src} src={p.src} alt={p.alt} width={p.width} height={p.height} className="aspect-[3/4] w-full object-cover" />
             ))}
           </div>
         )}
@@ -66,7 +66,7 @@ export default function PressKit() {
 
         <section className="mt-10 print:mt-5 print:break-inside-avoid">
           <h2 className="font-display text-2xl">Contatti</h2>
-          <ul className="mt-3 space-y-1">
+          <ul className="mt-3 space-y-1 [overflow-wrap:anywhere]">
             <li>Email: <a href={`mailto:${profile.contact.email}`} className="underline">{profile.contact.email}</a></li>
             <li>Instagram: <a href={profile.contact.instagram} className="underline">{profile.contact.instagram}</a></li>
             <li>Facebook: <a href={profile.contact.facebook} className="underline">{profile.contact.facebook}</a></li>

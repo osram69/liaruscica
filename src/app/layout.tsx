@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import { photos } from "@/content/photos";
 import "./globals.css";
 
 const sans = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     description: "Insegnante e coreografa di classico spagnolo e flamenco. Insegna alla Peparini Academy.",
     locale: "it_IT",
     type: "website",
+    images: photos.hero ? [{ url: photos.hero.src, width: photos.hero.width, height: photos.hero.height, alt: photos.hero.alt }] : [],
   },
 };
 
