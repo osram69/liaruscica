@@ -13,9 +13,9 @@ describe("profile content", () => {
     expect(profile.credits.every((c) => c.text.trim().length > 0)).toBe(true);
   });
 
-  it("has exactly three key credits, each with label and text", () => {
-    expect(profile.keyCredits).toHaveLength(3);
-    expect(profile.keyCredits.every((k) => k.label && k.text)).toBe(true);
+  it("offers three services, each with a title and a text", () => {
+    expect(profile.services).toHaveLength(3);
+    expect(profile.services.every((s) => s.title && s.text)).toBe(true);
   });
 
   it("states the positioning with both disciplines", () => {

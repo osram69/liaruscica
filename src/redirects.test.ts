@@ -6,7 +6,7 @@ const rule = (source: string) => redirects.find((r) => r.source === source);
 describe("legacy redirects", () => {
   it("maps the four old WordPress pages to the new site, permanently", () => {
     expect(rule("/curriculum")?.destination).toBe("/press-kit");
-    expect(rule("/galleria")?.destination).toBe("/");
+    expect(rule("/galleria")?.destination).toBe("/press-kit#foto");
     expect(rule("/eventi")?.destination).toBe("/#eventi");
     expect(rule("/contatti")?.destination).toBe("/#contatti");
     expect(redirects).toHaveLength(4);

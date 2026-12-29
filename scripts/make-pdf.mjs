@@ -30,7 +30,7 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://localhost:${PORT}/press-kit`, { waitUntil: "networkidle" });
   await page.emulateMedia({ media: "print" });
-  await page.pdf({ path: out, format: "A4", printBackground: true, margin: { top: "16mm", bottom: "16mm", left: "16mm", right: "16mm" } });
+  await page.pdf({ path: out, format: "A4", printBackground: true, scale: 0.9, margin: { top: "12mm", bottom: "12mm", left: "12mm", right: "12mm" } });
   await browser.close();
   console.log("PDF creato:", out);
 } finally {

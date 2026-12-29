@@ -1,18 +1,48 @@
+"use client";
+
 import Link from "next/link";
-import { profile } from "@/content/profile";
+import { useState } from "react";
+
+const links = [
+  { href: "/#proposte", label: "Cosa faccio" },
+  { href: "/#percorso", label: "Percorso" },
+  { href: "/#eventi", label: "Eventi" },
+  { href: "/press-kit", label: "Press kit" },
+  { href: "/#contatti", label: "Contatti" },
+];
 
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-background/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-5 py-3 sm:py-4">
-        <Link href="/" className="whitespace-nowrap font-display text-xl tracking-wide">
-          {profile.name}
+    <header className="sticky top-0 z-30 bg-stage text-light print:hidden">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <Link href="/" onClick={() => setOpen(false)} className="py-4 font-display text-xl font-bold">
+          Lia Ruscica
         </Link>
-        <nav aria-label="Principale" className="flex flex-wrap gap-x-4 gap-y-1 whitespace-nowrap text-sm text-muted sm:gap-x-5">
-          <Link href="/#showreel" className="hover:text-foreground">Showreel</Link>
-          <Link href="/#eventi" className="hover:text-foreground">Eventi</Link>
-          <Link href="/press-kit" className="hover:text-foreground">Press kit</Link>
-          <Link href="/#contatti" className="hover:text-foreground">Contatti</Link>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="menu"
+          onClick={() => setOpen(!open)}
+          className="-mr-3 px-3 py-4 font-medium md:hidden"
+        >
+          {open ? "Chiudi" : "Menu"}
+        </button>
+        <nav
+          id="menu"
+          aria-label="Principale"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-line bg-stage px-5 pb-4 md:static md:flex md:flex-row md:gap-8 md:border-0 md:p-0`}
+        >
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="py-3 text-lg underline-offset-8 hover:underline md:py-4 md:text-base"
+            >
+              {l.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

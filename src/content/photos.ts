@@ -1,22 +1,23 @@
 export type Photo = { src: string; alt: string; width: number; height: number };
 
 /**
- * Foto del sito (ridimensionate a max 1600 px in /public/photos, originali intatti in
- * D:\Work\Lia\Marketing\Materiale Lia\Foto\foto scelte). Selezione confermata da Patrick il 20/12/2026.
- * Prima di pubblicare: confermare i diritti del fotografo e le liberatorie di chi è ritratto.
+ * Foto del sito, ridimensionate a max 1600 px in /public/photos. Selezione confermata da Patrick.
+ * Prima di pubblicare sul dominio vero: confermare i diritti del fotografo.
  */
-export const photos: { hero: Photo | null; gallery: Photo[] } = {
-  hero: {
-    src: "/photos/foto-10.jpg",
-    alt: "Lia Ruscica in una posa di danza spagnola, fotografia in bianco e nero",
-    width: 1034,
-    height: 1600,
-  },
-  gallery: [
-    { src: "/photos/foto-16.jpg", alt: "Ritratto in bianco e nero con la mano alzata in una posa di flamenco", width: 1063, height: 1600 },
-    { src: "/photos/foto-17.jpg", alt: "Danzatrice di flamenco in bianco e nero, con abito a pois", width: 1063, height: 1600 },
-    { src: "/photos/foto-6.jpg", alt: "Danzatrice di flamenco in bianco e nero, con le braccia aperte", width: 1274, height: 947 },
-    { src: "/photos/foto-7.jpg", alt: "Danzatrice di flamenco con abito blu a pois in movimento sul palco", width: 1064, height: 1600 },
-    { src: "/photos/foto-18.jpg", alt: "Dettaglio di un piede con scarpa da flamenco e gonna blu in movimento", width: 1600, height: 1600 },
-  ],
+const p = (n: number, width: number, height: number, alt: string): Photo => ({ src: `/photos/foto-${n}.jpg`, alt, width, height });
+
+const abito = p(7, 1064, 1600, "Lia Ruscica in scena con un abito blu a pois, la gonna in pieno movimento");
+const braccia = p(6, 1274, 947, "Lia Ruscica di profilo in scena, braccia tese in una posa di flamenco");
+const sguardo = p(17, 1063, 1600, "Lia Ruscica in scena, lo sguardo basso e una mano vicino al viso");
+const sorriso = p(16, 1063, 1600, "Lia Ruscica sorride in scena, la mano in primo piano");
+const portamento = p(10, 1034, 1600, "Lia Ruscica in scena, un braccio disteso e il busto inclinato");
+const scarpa = p(18, 1600, 1600, "Una scarpa da flamenco sul palco, la gonna blu sfocata dal movimento");
+
+export const photos = {
+  hero: abito,
+  video: braccia,
+  classico: portamento,
+  flamenco: scarpa,
+  percorso: sguardo,
+  gallery: [abito, portamento, sguardo, sorriso, braccia, scarpa],
 };

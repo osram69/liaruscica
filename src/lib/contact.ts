@@ -24,7 +24,7 @@ export function validateContact(input: ContactInput): ContactValidation {
   const message = clean(input.message);
 
   if (name.length < 2 || name.length > 100) errors.name = "Inserisci il tuo nome (da 2 a 100 caratteri).";
-  if (!EMAIL.test(email)) errors.email = "Inserisci un indirizzo email valido.";
+  if (email.length > 254 || !EMAIL.test(email)) errors.email = "Inserisci un indirizzo email valido.";
   if (message.length < 10 || message.length > 2000)
     errors.message = "Il messaggio deve avere da 10 a 2000 caratteri.";
 
